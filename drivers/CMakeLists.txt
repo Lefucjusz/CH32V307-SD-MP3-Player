@@ -1,0 +1,53 @@
+add_library(drivers INTERFACE)
+
+target_sources(drivers
+    INTERFACE
+        ${CMAKE_CURRENT_LIST_DIR}/core/core_riscv.c
+        ${CMAKE_CURRENT_LIST_DIR}/delay/delay.c
+        ${CMAKE_CURRENT_LIST_DIR}/gpio/gpio.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_adc.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_bkp.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_can.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_crc.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_dac.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_dbgmcu.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_dma.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_dvp.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_eth.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_exti.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_flash.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_fsmc.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_gpio.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_i2c.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_iwdg.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_misc.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_opa.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_pwr.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_rcc.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_rng.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_rtc.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_sdio.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_spi.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_tim.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_usart.c
+        ${CMAKE_CURRENT_LIST_DIR}/hal/ch32v30x_wwdg.c
+        ${CMAKE_CURRENT_LIST_DIR}/i2c/i2c.c
+        ${CMAKE_CURRENT_LIST_DIR}/i2s/i2s.c
+        ${CMAKE_CURRENT_LIST_DIR}/spi/spi.c
+        ${CMAKE_CURRENT_LIST_DIR}/system/startup_ch32v30x.S
+        ${CMAKE_CURRENT_LIST_DIR}/system/system_ch32v30x.c
+        ${CMAKE_CURRENT_LIST_DIR}/uart/uart.c
+)
+
+target_include_directories(drivers
+    INTERFACE
+        ${CMAKE_CURRENT_LIST_DIR}/core
+        ${CMAKE_CURRENT_LIST_DIR}/delay
+        ${CMAKE_CURRENT_LIST_DIR}/gpio 
+        ${CMAKE_CURRENT_LIST_DIR}/hal
+        ${CMAKE_CURRENT_LIST_DIR}/i2c
+        ${CMAKE_CURRENT_LIST_DIR}/i2s
+        ${CMAKE_CURRENT_LIST_DIR}/spi
+        ${CMAKE_CURRENT_LIST_DIR}/system
+        ${CMAKE_CURRENT_LIST_DIR}/uart
+)
