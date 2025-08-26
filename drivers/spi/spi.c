@@ -27,7 +27,7 @@ static int spi_wait_for_flag(uint32_t flag, FlagStatus status)
     return 0;
 }
 
-void spi_init(void) // TODO add GPIO
+void spi_init(void)
 {
     SPI_InitTypeDef spi_cfg = {
         .SPI_BaudRatePrescaler = SPI_BaudRatePrescaler_256,

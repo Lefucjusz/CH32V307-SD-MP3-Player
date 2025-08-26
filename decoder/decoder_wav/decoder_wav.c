@@ -12,7 +12,6 @@
 #include "dr_wav.h"
 #include "decoder_wav.h"
 #include "decoder_interface.h"
-#include <utility.h>
 
 /* Internal context */
 struct decoder_ctx_t

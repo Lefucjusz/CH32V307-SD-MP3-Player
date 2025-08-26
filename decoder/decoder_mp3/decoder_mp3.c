@@ -7,9 +7,8 @@
 
 #include "decoder_mp3.h"
 #include "decoder_interface.h"
-#include <utility.h>
 
-#define USE_HELIX
+//#define USE_HELIX
 
 #ifdef USE_HELIX
 #include <helix_mp3.h>

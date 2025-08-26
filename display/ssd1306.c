@@ -11,18 +11,12 @@ void ssd1306_Reset(void) {
 
 // Send a byte to the command register
 void ssd1306_WriteCommand(uint8_t byte) {
-    int err = i2c_write(0x00, &byte, sizeof(byte));
-    if (err) {
-        while (1);
-    }
+    i2c_write(0x00, &byte, sizeof(byte));
 }
 
 // Send data
 void ssd1306_WriteData(uint8_t* buffer, size_t buff_size) {
-    int err = i2c_write(0x40, buffer, buff_size);
-     if (err) {
-        while (1);
-    }
+    i2c_write(0x40, buffer, buff_size);
 }
 
 #elif defined(SSD1306_USE_SPI)

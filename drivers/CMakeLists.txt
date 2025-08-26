@@ -36,7 +36,6 @@ target_sources(drivers
         ${CMAKE_CURRENT_LIST_DIR}/spi/spi.c
         ${CMAKE_CURRENT_LIST_DIR}/system/startup_ch32v30x.S
         ${CMAKE_CURRENT_LIST_DIR}/system/system_ch32v30x.c
-        ${CMAKE_CURRENT_LIST_DIR}/uart/uart.c
 )
 
 target_include_directories(drivers
@@ -49,5 +48,4 @@ target_include_directories(drivers
         ${CMAKE_CURRENT_LIST_DIR}/i2s
         ${CMAKE_CURRENT_LIST_DIR}/spi
         ${CMAKE_CURRENT_LIST_DIR}/system
-        ${CMAKE_CURRENT_LIST_DIR}/uart
 )
