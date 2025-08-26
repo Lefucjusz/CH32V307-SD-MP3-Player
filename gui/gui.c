@@ -168,7 +168,7 @@ static void render_view_playback(gui_refresh_t refresh_mode)
 	/* Prepare song progress bar */
 	char progress_bar_buffer[DISPLAY_LINE_LENGTH + 1];
 	if (total_time > 0) {
-		const size_t progress_bar_length = MAP(elapsed_time, 0, total_time, 0, DISPLAY_LINE_LENGTH);
+		const size_t progress_bar_length = MAP((int32_t)elapsed_time, 0, total_time, 0, DISPLAY_LINE_LENGTH);
 		fill_bar_buffer(progress_bar_buffer, progress_bar_length, DISPLAY_LINE_LENGTH);
 	}
 	else {
