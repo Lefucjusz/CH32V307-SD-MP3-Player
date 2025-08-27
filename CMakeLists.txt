@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 
 # Project name
-project(CH32V307_playground)
+project(CH32V307_audio_player)
 
 # Language configuration
 enable_language(C ASM)
@@ -11,7 +11,7 @@ set(CMAKE_C_EXTENSIONS ON)
 set(PROJ_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Executable name
-set(EXECUTABLE ${CMAKE_PROJECT_NAME})
+set(EXECUTABLE firmware)
 
 # Linker script
 set(LDSCRIPT_PATH ${PROJ_PATH}/CH32V30x.ld)
@@ -100,4 +100,9 @@ target_link_libraries(${EXECUTABLE}
         timer
         utils
         m
+)
+
+# Create binary file for flashing
+add_custom_command(TARGET ${EXECUTABLE} POST_BUILD
+    COMMAND ${CMAKE_OBJCOPY} -O binary $<TARGET_FILE:${EXECUTABLE}> ${EXECUTABLE}.bin
 )

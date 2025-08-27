@@ -4,24 +4,31 @@
 			"name": "Debug Target",
 			"type": "cppdbg",
 			"request": "launch",
-			"program": "${workspaceFolder}/build/CH32V307_playground.elf",
-			"args": [],
+			"program": "${workspaceFolder}/build/firmware.elf",
 			"stopAtEntry": true,
 			"cwd": "${workspaceFolder}",
-			"environment": [],
-			"externalConsole": false,
 			"MIMode": "gdb",
-			// "preLaunchTask": "run_flash_and_gdbserver",
+			"debugServerPath": "minichlink",
+			"debugServerArgs": "-baG",
+			"miDebuggerPath": "riscv-none-elf-gdb",
+			"miDebuggerServerAddress": "localhost:3333",
+			"externalConsole": false,
 			"setupCommands": [
 				{
 					"description": "Enable pretty-printing for gdb",
 					"text": "-enable-pretty-printing",
 					"ignoreFailures": true
-				}
+				},
 			],
-			// "svdPath": "${workspaceFolder}/../../misc/CH32V003xx.svd", // extension 'Peripheral Viewer' by mcu-debug (cortex-debug)
-			"miDebuggerPath": "gdb-multiarch",
-			"miDebuggerServerAddress": "127.0.0.1:3333",
+			"filterStderr": true,
+			"serverStarted": "gdbserver running",
+			"logging": {
+				"engineLogging": false,
+				"moduleLoad": true,
+				"trace": false,
+				"programOutput": true,
+				"exceptions": true
+			}
 		}
     ]
 }
