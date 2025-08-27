@@ -73,6 +73,7 @@ target_link_options(${EXECUTABLE}
         -Wl,-Map=${CMAKE_PROJECT_NAME}.map
 )
 
+add_subdirectory(biquad)
 add_subdirectory(decoder)
 add_subdirectory(display)
 add_subdirectory(drivers)
@@ -90,6 +91,7 @@ target_compile_options(helix_mp3
 
 target_link_libraries(${EXECUTABLE}
     PRIVATE
+        biquad
         decoder
         display
         drivers

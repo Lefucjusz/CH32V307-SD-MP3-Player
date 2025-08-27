@@ -45,7 +45,12 @@ static int find_free_handle(void)
     return handle;
 }
 
-/* Dummy implementation */
+/* Dummy weak UART Tx and Rx functions */
+__attribute__((weak)) char __io_getchar(void)
+{
+    return 0;
+}
+
 __attribute__((weak)) void __io_putchar(char ch)
 {
 
@@ -55,7 +60,9 @@ int _read(int file, char *ptr, int len)
 {
     /* STDIN is routed to UART */
     if (file == 0) {
-        // TODO __io_getchar()
+        for (int i = 0; i < len; ++i) {
+            ptr[i] = __io_getchar();
+        }
         return len;
     }
 

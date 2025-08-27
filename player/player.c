@@ -1,12 +1,16 @@
 #include "player.h"
+#include <biquad.h>
 #include <decoder.h>
 #include <i2s.h>
-#include <errno.h>
-#include <math.h>
 #include <utility.h>
 #include <ch32v30x.h>
+#include <math.h>
+#include <errno.h>
 
 #define PLAYER_BUFFER_SIZE_SAMPLES (PLAYER_BUFFER_SIZE_FRAMES * PLAYER_CHANNELS_NUM)
+
+#define PLAYER_HP_CUTOFF_FREQ_HZ 40.0f
+#define PLAYER_HP_Q M_SQRT1_2 // Q = 1/sqrt(2) -> Butterworth filter
 
 typedef enum
 {
@@ -22,15 +26,17 @@ typedef struct
 	player_state_t state;
 	float volume;
 	const struct decoder_interface_t *decoder;
+	biquad_t filter_left;
+	biquad_t filter_right;
 } player_ctx_t;
 
 static player_ctx_t ctx;
 
-static void player_scale_volume(int16_t *buffer, size_t frames_count)
+static void player_filter_and_scale_volume(int16_t *buffer, size_t frames_count)
 {
     for (size_t i = 0; i < frames_count; ++i) {
-    	buffer[2 * i] *= ctx.volume;
-    	buffer[2 * i + 1] *= ctx.volume;
+    	buffer[2 * i] = biquad_process(&ctx.filter_left, buffer[2 * i]) * ctx.volume;
+    	buffer[2 * i + 1] = biquad_process(&ctx.filter_right, buffer[2 * i + 1]) * ctx.volume;
     }
 }
 
@@ -68,13 +74,17 @@ int player_start(const char *path)
 	const uint32_t pcm_sample_rate = ctx.decoder->get_sample_rate();
 	i2s_tx_init(ctx.dma_buffer, ARRAY_COUNT(ctx.dma_buffer), pcm_sample_rate);
 
+	/* Configure filters */
+	biquad_init(&ctx.filter_left, BIQUAD_2ND_ORDER_HIGHPASS, PLAYER_HP_CUTOFF_FREQ_HZ, pcm_sample_rate, PLAYER_HP_Q);
+	biquad_init(&ctx.filter_right, BIQUAD_2ND_ORDER_HIGHPASS, PLAYER_HP_CUTOFF_FREQ_HZ, pcm_sample_rate, PLAYER_HP_Q);
+
 	/* Fill buffer with frames */
 	const size_t frames_read = ctx.decoder->read_pcm_frames(ctx.dma_buffer, PLAYER_BUFFER_SIZE_FRAMES);
 	if (frames_read == 0) {
 		ctx.decoder->deinit();
 		return -EIO;
 	}
-	player_scale_volume(ctx.dma_buffer, frames_read);
+	player_filter_and_scale_volume(ctx.dma_buffer, frames_read);
 
 	/* Start DMA */
 	i2s_tx_start();
@@ -179,13 +189,13 @@ void player_task(void)
 	switch (ctx.buffer_req) {
 		case BUFFER_REQ_FIRST_HALF:
 			frames_read = ctx.decoder->read_pcm_frames(ctx.dma_buffer, PLAYER_BUFFER_SIZE_FRAMES / 2);
-			player_scale_volume(ctx.dma_buffer, frames_read);
+			player_filter_and_scale_volume(ctx.dma_buffer, frames_read);
 			ctx.buffer_req = BUFFER_REQ_NONE;
 			break;
 
 		case BUFFER_REQ_SECOND_HALF:
 			frames_read = ctx.decoder->read_pcm_frames(&ctx.dma_buffer[PLAYER_BUFFER_SIZE_SAMPLES / 2], PLAYER_BUFFER_SIZE_FRAMES / 2);
-			player_scale_volume(&ctx.dma_buffer[PLAYER_BUFFER_SIZE_SAMPLES / 2], frames_read);
+			player_filter_and_scale_volume(&ctx.dma_buffer[PLAYER_BUFFER_SIZE_SAMPLES / 2], frames_read);
 			ctx.buffer_req = BUFFER_REQ_NONE;
 			break;
 
