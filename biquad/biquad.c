@@ -12,8 +12,6 @@
  * "Audio EQ Cookbook".
  */
 
-typedef void (*biquad_init_fn_t)(biquad_t *);
-
 static void biquad_init_1st_lpf(biquad_t *biquad)
 {
 	const float w0 = 2.0f * M_PI * biquad->fc / biquad->fs;
