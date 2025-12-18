@@ -8,6 +8,7 @@
         "uart.h": "c",
         "string.h": "c",
         "spi.h": "c",
-        "dr_mp3.h": "c"
+        "dr_mp3.h": "c",
+        "player.h": "c"
     }
 }

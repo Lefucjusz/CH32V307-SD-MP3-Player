@@ -9,7 +9,7 @@
 
 #define PLAYER_BUFFER_SIZE_SAMPLES (PLAYER_BUFFER_SIZE_FRAMES * PLAYER_CHANNELS_NUM)
 
-#define PLAYER_HP_CUTOFF_FREQ_HZ 40.0f
+#define PLAYER_HP_CUTOFF_FREQ_HZ 110.0f
 #define PLAYER_HP_Q M_SQRT1_2 // Q = 1/sqrt(2) -> Butterworth filter
 
 typedef enum
@@ -32,11 +32,18 @@ typedef struct
 
 static player_ctx_t ctx;
 
+// #define USE_FILTER
+
 static void player_filter_and_scale_volume(int16_t *buffer, size_t frames_count)
 {
     for (size_t i = 0; i < frames_count; ++i) {
+#ifdef USE_FILTER
     	buffer[2 * i] = biquad_process(&ctx.filter_left, buffer[2 * i]) * ctx.volume;
     	buffer[2 * i + 1] = biquad_process(&ctx.filter_right, buffer[2 * i + 1]) * ctx.volume;
+#else
+		buffer[2 * i] *= ctx.volume;
+		buffer[2 * i + 1] *= ctx.volume;
+#endif
     }
 }
 

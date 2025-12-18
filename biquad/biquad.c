@@ -14,25 +14,34 @@
 
 static void biquad_init_1st_lpf(biquad_t *biquad)
 {
-	const float w0 = 2.0f * M_PI * biquad->fc / biquad->fs;
-	const float k = tanf(w0 / 2.0f);
+	const float k = 1.0f / tanf(M_PI * biquad->fc / biquad->fs);
 
-	biquad->coeffs.b0 = k / (1.0f + k);
-	biquad->coeffs.b1 = k / (1.0f + k);
+	biquad->coeffs.b0 = 1.0f / (1.0f + k);
+	biquad->coeffs.b1 = 1.0f / (1.0f + k);
 	biquad->coeffs.b2 = 0.0f;
-	biquad->coeffs.a1 = (k - 1.0f) / (k + 1.0f);
+	biquad->coeffs.a1 = (1.0f - k) / (1.0f + k);
 	biquad->coeffs.a2 = 0.0f;
 }
 
 static void biquad_init_1st_hpf(biquad_t *biquad)
 {
-	const float w0 = 2.0f * M_PI * biquad->fc / biquad->fs;
-	const float k = tanf(w0 / 2.0f);
+	const float k = 1.0f / tanf(M_PI * biquad->fc / biquad->fs);
 
-	biquad->coeffs.b0 = 1.0f / (1.0f + k);
-	biquad->coeffs.b1 = -1.0f / (1.0f + k);
+	biquad->coeffs.b0 = k / (1.0f + k);
+	biquad->coeffs.b1 = -k / (1.0f + k);
 	biquad->coeffs.b2 = 0.0f;
-	biquad->coeffs.a1 = (k - 1.0f) / (k + 1.0f);
+	biquad->coeffs.a1 = (1.0f - k) / (1.0f + k);
+	biquad->coeffs.a2 = 0.0f;
+}
+
+static void biquad_init_1st_apf(biquad_t *biquad)
+{
+	const float k = 2.0f * tanf(M_PI * biquad->fc / biquad->fs);
+
+	biquad->coeffs.b0 = (-2.0f + k) / (2.0f + k);
+	biquad->coeffs.b1 = 1.0f;
+	biquad->coeffs.b2 = 0.0f;
+	biquad->coeffs.a1 = biquad->coeffs.b0;
 	biquad->coeffs.a2 = 0.0f;
 }
 
@@ -121,6 +130,9 @@ int biquad_init(biquad_t *biquad, biquad_filter_type_t type, float fc, float fs,
 			break;
 		case BIQUAD_1ST_ORDER_HIGHPASS:
 			biquad_init_1st_hpf(biquad);
+			break;
+		case BIQUAD_1ST_ORDER_ALLPASS:
+			biquad_init_1st_apf(biquad);
 			break;
 		case BIQUAD_2ND_ORDER_LOWPASS:
 			biquad_init_2nd_lpf(biquad);

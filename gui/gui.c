@@ -251,6 +251,7 @@ static void callback_left(void)
 		case GUI_VIEW_EXPLORER:
 			if (dir_return() == 0) {
 				ctx.last_playback_dir = NULL;
+				player_stop();
 				refresh_list();
 				render_view_explorer();
 			}
